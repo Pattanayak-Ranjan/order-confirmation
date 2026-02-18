@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Confirm Order</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      margin: auto;
+      width: 350px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .yes {
+      background: #28a745;
+      color: white;
+    }
+    .no {
+      background: #dc3545;
+      color: white;
+    }
+    .order-id {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+
+  <script>
+    // Extract URL parameter (orderId)
+    function getParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function answer(choice) {
+      const orderId = getParam("orderId") || "";
+
+      // CHANGE THIS to your MuleSoft callback URL
+      http://localhost:8081/test3
+
+      const redirectUrl = muleCallback 
+        + "?orderId=" + encodeURIComponent(orderId)
+        + "&answer=" + encodeURIComponent(choice);
+
+      window.location.href = redirectUrl;
+    }
+  </script>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Do you want to place the order?</h2>
+
+    <button class="yes" onclick="answer('yes')">YES</button>
+    <button class="no" onclick="answer('no')">NO</button>
+
+    <div class="order-id">
+      Order ID: <span id="oid"></span>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("oid").textContent = getParam("orderId") || "N/A";
+  </script>
+</body>
+</html>
